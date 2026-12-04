@@ -6,9 +6,9 @@ include(__DIR__ . "/includes/parsedown.php");
 $pdo      = Database::getConnection();
 $config   = GetSiteConfig();
 $markdown = new Parsedown();
-$markdown->setSafeMode(false);
+$markdown->setSafeMode(true);
 $markdown->setBreaksEnabled(true);
-SESSION_START();
+StartSession();
 
 if (isset($_GET['action']) && is_string($_GET['action'])) {
     switch ($_GET['action']) {
@@ -343,6 +343,7 @@ if (isset($_GET['action']) && is_string($_GET['action'])) {
                 }
                 if ($user !== false) {
                     if (password_verify($password . $user['salt'], $user['password'])) {
+                        session_regenerate_id(true);
                         $_SESSION['user'] = $user;
                         Header("Content-Type: application/json");
                         echo json_encode([
@@ -361,6 +362,7 @@ if (isset($_GET['action']) && is_string($_GET['action'])) {
             break;
         case 'logout':
             unset($_SESSION['user']);
+            session_regenerate_id(true);
             Header("Content-Type: application/json");
             echo json_encode([
                 'code' => 200,

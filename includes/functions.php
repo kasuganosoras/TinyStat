@@ -1,4 +1,5 @@
 <?php
+defined('LOCALE') or exit;
 include(__DIR__ . "/../locales/" . LOCALE . ".php");
 include(__DIR__ . "/phpmailer.php");
 include(__DIR__ . "/smtp.php");
@@ -424,6 +425,20 @@ function DeleteService($id) {
     return ['code' => 200, 'message' => _U('success.service.deleted')];
 }
 
+function StartSession() {
+    if (session_status() === PHP_SESSION_NONE) {
+        ini_set('session.use_strict_mode', '1');
+        $isHttps = (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
+            || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
+        session_set_cookie_params([
+            'httponly' => true,
+            'samesite' => 'Lax',
+            'secure'   => $isHttps,
+        ]);
+        session_start();
+    }
+}
+
 function _C($key, $default = null) {
     global $config;
     if($config === null) {
@@ -434,7 +449,7 @@ function _C($key, $default = null) {
 
 function _CE($key, $default = null) {
     $value = _C($key, $default);
-    echo $value;
+    echo htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
 function _U($name) {

@@ -6,7 +6,7 @@ include(__DIR__ . "/../includes/parsedown.php");
 Header("Content-Type: text/javascript; charset=utf-8");
 $pdo = Database::getConnection();
 $config = GetSiteConfig();
-SESSION_START();
+StartSession();
 ?>
 var globalStatus = 'normal';
 var tmpStatus = 'normal';
