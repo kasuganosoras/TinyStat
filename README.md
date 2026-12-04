@@ -1,6 +1,8 @@
 # TinyStat
 A simple status page service, written in PHP
 
+⚠️ This project has been discontinued; please consider migrating to the version rewritten in Golang: [TinyStat-Go](https://github.com/kasuganosoras/TinyStat-Go)
+
 [🌐 Demo](https://status.zerodream.net/) | [🗒️ 中文介绍](README_zh.md) | [🗒️ Français](README_fr.md)
 
 ![image](https://github.com/kasuganosoras/TinyStat/assets/34357771/1c5b2abb-6e84-47d1-a66c-298eaf45ac27)
